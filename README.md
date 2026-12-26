@@ -41,7 +41,7 @@ All plots on this page come from **synthetic data**, which the program makes its
 3. On a Mac, double-click `START_BL2.command`. On Windows, double-click `START_BL2_WINDOWS.bat`. The first start installs the packages and needs the internet. Then the dashboard opens in the browser.
 4. Press **Open the example data**.
 
-If the double-click does not work, open a terminal in the folder and run `python3 start_bl2.py`.
+The first time, a Mac may refuse to open `START_BL2.command` because it was downloaded. Then open **System Settings > Privacy & Security**, scroll down and press **Open Anyway**. If the double-click still does not work, open a terminal in the folder and run `python3 start_bl2.py`.
 
 **Program without the data.** Download this repository with **Code > Download ZIP**. The first page then has two buttons. **Download the synthetic data** gets the finished data. **Make the synthetic data** makes the same data from scratch in a few minutes.
 
