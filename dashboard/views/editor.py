@@ -1,5 +1,6 @@
 import copy
 
+import low_memory
 import numpy as np
 import pandas as pd
 import panels
@@ -632,7 +633,8 @@ with left:
             with st.spinner("Drawing the image"):
                 try:
                     st.session_state["editor_image"] = (
-                        mark, words.lower(), mime, E.image(figure, words.lower(), dpi, size))
+                        mark, words.lower(), mime,
+                        low_memory.picture(figure, words.lower(), dpi, size))
                 except Exception as error:  # noqa: BLE001
                     st.error(f"The image could not be made. {error}")
     image = st.session_state.get("editor_image")

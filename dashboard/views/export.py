@@ -1,12 +1,12 @@
 import io
 import zipfile
 
+import low_memory
 import panels
 import plots as p
 import state as s
 import streamlit as st
 
-from bl2proton import editor
 from bl2proton.settings import METHOD_NAMES
 from bl2proton.tables import WRITERS
 
@@ -29,8 +29,9 @@ with a:
     kind = s.control(st.radio, "Image format", "export:kind", "png", options=kinds,
                      format_func=kinds.get, horizontal=True)
 with b:
-    dpi = s.control(st.selectbox, "Dots per inch of PNG images", "export:dpi", 300,
-                    options=[150, 300, 600], disabled=kind != "png")
+    sizes = [150, 300] if s.online() else [150, 300, 600]
+    dpi = s.control(st.selectbox, "Dots per inch of PNG images", "export:dpi", sizes[-2],
+                    options=sizes, disabled=kind != "png")
 with c:
     left_out = st.multiselect("Leave out", list(ready), key="export_skip",
                               format_func=lambda k: ready[k].title,
@@ -94,7 +95,7 @@ if st.button("Prepare the plots and tables", type="primary", key="prepare"):
                 if figure is None:
                     continue
                 archive.writestr(f"plots/{name}.{kind}",
-                                 editor.image(figure, kind, dpi, p.changes(name).get("size")))
+                                 low_memory.picture(figure, kind, dpi, p.changes(name).get("size")))
             except Exception as error:  # noqa: BLE001
                 problems.append(f"{ready[name].title}: {error}")
         for name, text in tables().items():

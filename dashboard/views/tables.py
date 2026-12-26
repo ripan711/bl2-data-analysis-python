@@ -8,6 +8,7 @@ from bl2proton.editor import RULES, keep_rows
 from bl2proton.settings import METHOD_NAMES
 
 SHOWN = 3000  # rows on the screen
+ONLINE_VALUES = 5_000_000  # largest table that the online version writes
 
 st.title("Tables")
 panels.need_data()
@@ -94,13 +95,17 @@ def make_file() -> bytes:
 
 
 ready = st.session_state.get("table_file")
-if c.button("Make the file", type="primary", key="make_table", disabled=table.empty,
+too_large = s.online() and table.size > ONLINE_VALUES
+if c.button("Make the file", type="primary", key="make_table", disabled=table.empty or too_large,
             width="stretch"):
     with st.spinner("Writing the table"):
         st.session_state["table_file"] = ready = (mark, make_file())
 if ready and ready[0] == mark:
     st.download_button(f"Download {name}.{how} ({len(ready[1]) / 1e6:.1f} MB)", ready[1],
                        f"{name}.{how}", T.WRITERS[how][2], icon=":material/download:")
+if too_large:
+    st.caption("This table is too large for the online version. Choose one series or fewer "
+               "columns. The program on your own computer writes all of it.")
 if how == "itx":
     st.caption("In Igor Pro: Data > Load Waves > Load Igor Text. Words such as signal and "
                "background become text waves.")

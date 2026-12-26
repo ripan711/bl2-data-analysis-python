@@ -8,6 +8,8 @@ While working on the Beam Neutron Lifetime 2 (BL2) experiment at the National In
 
 The program reads the binary files of the digitizer, finds the energy and arrival time of every proton, counts the protons and the neutrons, and fits the lifetime. Everything runs from an interactive dashboard in the browser.
 
+**[Open the dashboard online](https://bl2-data-analysis.streamlit.app/)**, with the synthetic data and nothing to install. If the app is asleep, press the button on the page and wait about a minute.
+
 [![First view of the dashboard with the four results and the energy and time map](docs/images/dashboard_first_view.png)](docs/images/dashboard_overview.png)
 
 | 1. Pulses from the detector | 2. Protons in energy and time | 3. The neutron lifetime |

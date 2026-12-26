@@ -16,7 +16,8 @@
   list of runs shows one series at a time.
 - The program makes its synthetic data itself: 700 runs in the folder example_data, the same on
   every computer. The finished data can be downloaded too. Both buttons are on the first page.
-- An online version, `dashboard/online.py`, which shows only the synthetic data.
+- An online version, `dashboard/online.py`, which shows only the synthetic data. Its visitors share
+  one copy of the events, because the server has little memory.
 - For the Mark III trap, own electrode sizes are used for all lengths that are not measured.
 
 ## 2.2.0

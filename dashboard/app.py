@@ -10,6 +10,7 @@ for folder in (HERE, HERE.parent / "src"):
     if str(folder) not in sys.path:
         sys.path.insert(0, str(folder))
 
+import low_memory  # noqa: E402
 import panels  # noqa: E402
 import state as s  # noqa: E402
 import streamlit as st  # noqa: E402
@@ -154,4 +155,7 @@ if s.is_stale():
         s.extract_again(lambda i, n, name: bar.progress(i / max(n, 1), text=name))
         st.rerun()
 
-page.run()
+try:
+    page.run()
+finally:
+    low_memory.give_memory_back()

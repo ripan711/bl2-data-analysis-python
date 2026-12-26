@@ -617,7 +617,11 @@ def _rows(series: int) -> pd.DataFrame:
     """Events of one series, without the runs that were switched off."""
     def make():
         e = data().events
-        e = e[e["series"] == series]
+        places = np.flatnonzero(e["series"].to_numpy() == series)
+        if len(places) and places[-1] - places[0] + 1 == len(places):
+            e = e.iloc[places[0]:places[-1] + 1]  # a view, so the events are not copied
+        else:
+            e = e.iloc[places]
         off = [r for s, r in runs_off() if s == series]
         return e[~e["run"].isin(off)] if off else e
 
@@ -640,7 +644,9 @@ def peak(m: str, series: int | None = None) -> Peak | None:
     gates.check()
 
     def make():
-        if series is None:
+        if series is None and not runs_off():
+            rows = data().events
+        elif series is None:
             rows = pd.concat([_rows(int(s)) for s in series_info()["series"]])
         else:
             rows = _rows(series)
