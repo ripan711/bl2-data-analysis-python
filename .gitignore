@@ -1,0 +1,20 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+
+# Measured data and results stay out of the public repository.
+*.dat
+*.parquet
+
+# The program makes these.
+example_data/
+example_data_in_work/
+
+.DS_Store
+.idea/
+.vscode/
