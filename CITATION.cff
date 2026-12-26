@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this program, please cite it and give the version."
+title: "BL2 Data Analysis in Python"
+type: software
+authors:
+  - family-names: "Biswas"
+    given-names: "Ripan"
+version: 2.3.0
+date-released: 2026-12-25
+abstract: >-
+  Python program for the proton data of the BL2 neutron lifetime experiment. It extracts the
+  energy and arrival time of protons from digitized waveforms, counts protons and neutrons,
+  and fits the neutron lifetime.

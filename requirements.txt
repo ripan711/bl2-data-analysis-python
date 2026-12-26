@@ -1,0 +1,10 @@
+numpy>=1.26,<3
+pandas>=2.2,<3
+scipy>=1.12,<2
+plotly>=5.22,<6
+kaleido==0.2.1
+streamlit>=1.49,<1.50
+pyarrow>=16
+pillow>=10
+PyYAML>=6,<7
+requests>=2.31
