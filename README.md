@@ -179,6 +179,6 @@ To make the figures of this page again, run `python scripts/make_figures.py`.
 3. S. F. Hoogerheide et al., including R. Biswas, "Progress on the BL2 beam measurement of the neutron lifetime", [EPJ Web Conf. 219, 03002 (2019)](https://doi.org/10.1051/epjconf/201921903002).
 4. J. P. Caylor, *The Upgraded Measurement of the Neutron Lifetime Using the In-Beam Method*, PhD dissertation, University of Tennessee, Knoxville (2022), [TRACE](https://trace.tennessee.edu/utk_graddiss/7195/).
 
-The Igor Pro version of this analysis has its own package. Both give the same numbers for the same files. This is my own program and not an official release of NIST or the BL2 collaboration.
+The [Igor Pro version](https://github.com/ripan711/bl2-data-analysis-igor) of this analysis has its own package. Both give the same numbers for the same files. This is my own program and not an official release of NIST or the BL2 collaboration.
 
 Copyright © 2024–2026 Ripan Biswas. All rights reserved. See [LICENSE](LICENSE).
