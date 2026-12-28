@@ -2,13 +2,15 @@
 
 Ripan Biswas | Python 3.11 to 3.13 | Version 2.3
 
-As a graduate student at Tulane University, I worked on the Beam Neutron Lifetime 2 (BL2) experiment at the National Institute of Standards and Technology (NIST). I wrote this Python program to find the lifetime of the free neutron from the raw signals of the proton detector and the counts of the neutron detectors. It reads the data files, counts the protons and the neutrons, and shows every step of the analysis in an interactive dashboard in the browser.
+**How many protons did the detector see, and what neutron lifetime do they give?**
+
+While working on the Beam Neutron Lifetime 2 (BL2) experiment at the National Institute of Standards and Technology (NIST) as a graduate student at Tulane University, I analyzed the experimental data from different perspectives to understand the systematics of the experiment. For this I wrote many procedures, functions and utilities over time, first in Igor Pro. This package is the parallel Python version. It grew while I was analyzing the data with Python too, and here everything is put together in one program.
+
+The program reads the binary files of the digitizer, finds the energy and arrival time of every proton, counts the protons and the neutrons, and fits the lifetime. Everything runs from an interactive dashboard in the browser.
 
 **[Open the dashboard online](https://bl2-data-analysis.streamlit.app/)**, with the synthetic data and nothing to install. If the app is asleep, press the button on the page and wait about a minute.
 
 [![First view of the dashboard with the four results and the energy and time map](docs/images/dashboard_first_view.png)](docs/images/dashboard_overview.png)
-
-My first programs for this analysis were procedures in Igor Pro. I also used Python to analyze the data, and this version grew from that work. Here everything is put together in one program.
 
 | 1. Pulses from the detector | 2. Protons in energy and time | 3. The neutron lifetime |
 | --- | --- | --- |
