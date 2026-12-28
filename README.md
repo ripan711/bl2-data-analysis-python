@@ -10,6 +10,8 @@ The program reads the binary files of the digitizer, finds the energy and arriva
 
 **[Open the dashboard online](https://bl2-data-analysis.streamlit.app/)**, with the synthetic data and nothing to install. If the app is asleep, press the button on the page and wait about a minute.
 
+**[See the Igor Pro version](https://github.com/ripan711/bl2-data-analysis-igor)**, with the same analysis and the same synthetic data in one Igor panel.
+
 [![First view of the dashboard with the four results and the energy and time map](docs/images/dashboard_first_view.png)](docs/images/dashboard_overview.png)
 
 | 1. Pulses from the detector | 2. Protons in energy and time | 3. The neutron lifetime |
