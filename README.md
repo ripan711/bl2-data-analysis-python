@@ -2,15 +2,13 @@
 
 Ripan Biswas | Python 3.11 to 3.13 | Version 2.3
 
-**How many protons did the detector see, and what neutron lifetime do they give?**
-
-While working on the Beam Neutron Lifetime 2 (BL2) experiment at the National Institute of Standards and Technology (NIST) as a graduate student at Tulane University, I had to analyze the experimental data from different perspectives to understand the systematics of the experiment. For this I wrote many procedures, functions and utilities over time, first in Igor Pro. This package is the parallel Python version. It grew while I was analyzing the data with Python, and here everything is put together in one program.
-
-The program reads the binary files of the digitizer, finds the energy and arrival time of every proton, counts the protons and the neutrons, and fits the lifetime. Everything runs from an interactive dashboard in the browser.
+As a graduate student at Tulane University, I worked on the Beam Neutron Lifetime 2 (BL2) experiment at the National Institute of Standards and Technology (NIST). I wrote this Python program to find the lifetime of the free neutron from the raw signals of the proton detector and the counts of the neutron detectors. It reads the data files, counts the protons and the neutrons, and shows every step of the analysis in an interactive dashboard in the browser.
 
 **[Open the dashboard online](https://bl2-data-analysis.streamlit.app/)**, with the synthetic data and nothing to install. If the app is asleep, press the button on the page and wait about a minute.
 
 [![First view of the dashboard with the four results and the energy and time map](docs/images/dashboard_first_view.png)](docs/images/dashboard_overview.png)
+
+My first programs for this analysis were procedures in Igor Pro. I also used Python to analyze the data, and this version grew from that work. Here everything is put together in one program.
 
 | 1. Pulses from the detector | 2. Protons in energy and time | 3. The neutron lifetime |
 | --- | --- | --- |
@@ -49,7 +47,7 @@ The first time, a Mac may refuse to open `START_BL2.command` because it was down
 
 ## The experiment in short
 
-BL2 aims to determine the free neutron lifetime with a precision of 2 s or better. In this experiment, a cold neutron beam passes through a segmented proton trap. Some neutrons decay inside it, and their protons stay in the trap for about 10 to 100 ms. Then the door opens, the protons fly to a silicon detector, and a digitizer records its two signals. At the same time four detectors count the alphas and tritons from a thin ⁶LiF deposit in the beam, which tells how many neutrons went through. The ratio of the proton rate to the alpha and triton rate, together with the length of the decay volume, which can be varied, gives the neutron lifetime. One of the main challenges is to count the exact number of protons from the recorded digitizer data. For details, see my thesis [here](https://ui.adsabs.harvard.edu/abs/2024PhDT........16B/abstract).
+BL2 aims to determine the free neutron lifetime with a precision of 2 s or better. In this experiment, a cold neutron beam passes through a segmented proton trap. Some neutrons decay inside it, and their protons stay in the trap for about 3 to 100 ms. Then the door opens, the protons fly to a silicon detector, and a digitizer records its two signals. At the same time four detectors count the alphas and tritons from a thin ⁶LiF deposit in the beam, where they are produced by the absorption of neutrons. This tells how many neutrons went through. The ratio of the proton rate to the alpha and triton rate, together with the length of the decay volume, which can be varied, gives the neutron lifetime. One of the main challenges is to count the exact number of protons from the recorded digitizer data. For details, see my thesis [here](https://ui.adsabs.harvard.edu/abs/2024PhDT........16B/abstract).
 
 ## From one waveform to a proton
 
